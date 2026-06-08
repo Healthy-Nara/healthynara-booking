@@ -1,8 +1,9 @@
 // import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import logo from "./../assets/image/Vector.png";
 
 function HomePage() {
+  const { id } = useParams();
   const navigate = useNavigate();
   return (
     <div className="flex justify-center items-center h-screen bg-background md:w-[500px] mx-auto py-1 px-[24px] ">
@@ -15,7 +16,7 @@ function HomePage() {
           journey to quality care starts here!
         </p>
         <button
-          onClick={() => navigate("/term")}
+          onClick={() => navigate(`/term/${id}`)}
           className="w-full bg-primary text-white px-4 py-[16px] rounded-full font-bold text-[14px] flex justify-center items-center transition-all duration-300 ease-in-out active:bg-secondary"
         >
           Start Booking

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import logo from "./../assets/image/Vector.png";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const options = [
   { label: "ဗုဒ္ဓဘာသာ", value: "Buddhist" },
@@ -12,6 +12,7 @@ const options = [
 ];
 
 const FormOne = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const [parentName, setParentName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -77,10 +78,13 @@ const FormOne = () => {
       durationOfBusStopToHome,
     };
     // console.log(formData);
-    const res = await axios.post(`${import.meta.env.VITE_API_URL}api/v1/parent`, formData);
+    const res = await axios.put(
+      `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/parent`,
+      formData
+    );
     // console.log(res);
-    if (res.data.code === 201) {
-      navigate(`/form-two/${res.data.data._id}`);
+    if (res.data.success === true) {
+      navigate(`/form-two/${id}`);
     }
     setLoading(false);
   };

@@ -21,7 +21,7 @@ const shiftOptions = [
 
 const FormThree = () => {
   const navigate = useNavigate();
-  const { parentId, childId } = useParams();
+  const { id } = useParams();
 
   const [dutyDuration, setDutyDuration] = useState("daily");
   const [dutyShift, setDutyShift] = useState("day");
@@ -41,21 +41,24 @@ const FormThree = () => {
     }
     setLoading(true);
     const payload = {
-      parentInfo: parentId,
-      childInfo: childId,
       dutyDuration,
       dutyShift,
-      dutyStartingtime: dayjs(dutyStartingtime).format("YYYY-MM-DD"),
+      requestDates: [dayjs(dutyStartingtime).format("YYYY-MM-DD")],
       additionalNotes,
     };
 
     console.log(payload);
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_URL}api/v1/booking`, payload);
-      console.log(res.data.status);
-      if (res.data?.status === "success") {
-        navigate("/success");
+      const res = await axios.put(
+        `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/details`,
+        payload
+      );
+      console.log(res.data.success);
+      if (res.data.success === true) {
+        navigate(`/success`);
       }
+    } catch (error) {
+      console.log(error);
     } finally {
       setLoading(false);
     }

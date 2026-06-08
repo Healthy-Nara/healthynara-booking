@@ -57,13 +57,15 @@ const FormTwo = () => {
       birthDate: birthDate ? dayjs(birthDate).format("MM/DD/YYYY") : "",
       gender,
       hasInfectiousDisease,
-      parentInfo: id,
     };
     console.log(formData);
-    const res = await axios.post(`${import.meta.env.VITE_API_URL}api/v1/child`, formData);
+    const res = await axios.post(
+      `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/children`,
+      formData
+    );
     console.log(res);
-    if (res.data.code === 201) {
-      navigate(`/form-three/${id}/${res.data.data.childPersona._id}`);
+    if (res.data.success === true) {
+      navigate(`/form-three/${id}`);
     }
   };
 
