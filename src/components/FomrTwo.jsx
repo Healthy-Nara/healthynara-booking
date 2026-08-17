@@ -59,13 +59,21 @@ const FormTwo = () => {
       hasInfectiousDisease,
     };
     console.log(formData);
-    const res = await axios.post(
-      `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/children`,
-      formData
-    );
-    console.log(res);
-    if (res.data.success === true) {
-      navigate(`/form-three/${id}`);
+    try {
+      if (id) {
+        const res = await axios.post(
+          `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/children`,
+          formData
+        );
+        if (res.data.success === true) {
+          navigate(`/form-three/${id}`);
+        }
+      } else {
+        localStorage.setItem("temp_child", JSON.stringify(formData));
+        navigate("/form-three");
+      }
+    } catch (err) {
+      console.error(err);
     }
   };
 

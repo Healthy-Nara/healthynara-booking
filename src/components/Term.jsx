@@ -311,7 +311,7 @@ const Term = () => {
           မတူပါ
         </button>
         <button
-          onClick={() => navigate(`/form-one/${id}`)}
+          onClick={() => navigate(id ? `/form-one/${id}` : "/form-one")}
           className="bg-primary p-5 w-full text-white font-bold rounded-xl active:bg-secondary"
         >
           သဘောတူပါတယ်

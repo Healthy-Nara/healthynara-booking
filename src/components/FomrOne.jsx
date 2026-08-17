@@ -78,13 +78,26 @@ const FormOne = () => {
       durationOfBusStopToHome,
     };
     // console.log(formData);
-    const res = await axios.put(
-      `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/parent`,
-      formData
-    );
-    // console.log(res);
-    if (res.data.success === true) {
-      navigate(`/form-two/${id}`);
+    try {
+      if (id) {
+        const res = await axios.put(
+          `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/parent`,
+          formData
+        );
+        if (res.data.success === true) {
+          navigate(`/form-two/${id}`);
+        }
+      } else {
+        // If there's no token/id, we create a new booking flow
+        // We will store the temporary data in localStorage to pass along the steps,
+        // or since the backend has `/api/bookings/public/new-booking` which creates a booking at once,
+        // we can store the parent info in local state / localStorage and submit at the end.
+        // Let's store parent details in localStorage first.
+        localStorage.setItem("temp_parent", JSON.stringify(formData));
+        navigate("/form-two");
+      }
+    } catch (err) {
+      console.error(err);
     }
     setLoading(false);
   };

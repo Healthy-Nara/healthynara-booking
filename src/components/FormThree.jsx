@@ -49,13 +49,51 @@ const FormThree = () => {
 
     console.log(payload);
     try {
-      const res = await axios.put(
-        `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/details`,
-        payload
-      );
-      console.log(res.data.success);
-      if (res.data.success === true) {
-        navigate(`/success`);
+      if (id) {
+        const res = await axios.put(
+          `${import.meta.env.VITE_API_URL}api/bookings/public/${id}/details`,
+          payload
+        );
+        console.log(res.data.success);
+        if (res.data.success === true) {
+          navigate(`/success`);
+        }
+      } else {
+        // Retrieve stored data
+        const parentDataRaw = localStorage.getItem("temp_parent");
+        const childDataRaw = localStorage.getItem("temp_child");
+        
+        const parentData = parentDataRaw ? JSON.parse(parentDataRaw) : {};
+        const childData = childDataRaw ? JSON.parse(childDataRaw) : {};
+        
+        const finalPayload = {
+          parentName: parentData.parentName,
+          contactNumber: parentData.contactNumber,
+          township: parentData.township,
+          address: parentData.address,
+          servicePackage: "Newborn Service", // default required in public schema
+          dutyDuration: dutyDuration,
+          dutyShift: dutyShift,
+          requestedDates: [dayjs(dutyStartingtime).toISOString()],
+          additionalNotes: additionalNotes,
+          children: childData.childName ? [{
+            childName: childData.childName,
+            birthDate: childData.birthDate ? new Date(childData.birthDate).toISOString() : undefined,
+            gender: childData.gender || "Male",
+            hasInfectiousDisease: !!childData.hasInfectiousDisease
+          }] : []
+        };
+        
+        const res = await axios.post(
+          `${import.meta.env.VITE_API_URL}api/bookings/public/new-booking`,
+          finalPayload
+        );
+        
+        if (res.data.success === true) {
+          localStorage.removeItem("temp_parent");
+          localStorage.removeItem("temp_child");
+          navigate(`/success`);
+        }
       }
     } catch (error) {
       console.log(error);
